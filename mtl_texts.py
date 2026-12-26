@@ -74,9 +74,9 @@ LESEHILFE = """
 | $m$ | Zahl der Stationen beim Abstimmen |
 | $x_{jk}$, $y_k$ | Schritt $j$ liegt in Station $k$; Station $k$ wird benutzt |
 | $N$, $B_i$ | Stationen der Linie, Pufferplätze zwischen Station $i$ und $i+1$ |
-| $s_{i,n}$ | Bearbeitungszeit von Teil $n$ an Station $i$ |
-| $b_{i,n}$, $e_{i,n}$, $d_{i,n}$ | Beginn, Ende und Abgang von Teil $n$ an Station $i$ |
-| $m_i$, $a$, $cv$ | mittlere Zeit der Station $i$, Unwucht, Variationskoeffizient |
+| $s_{i,p}$ | Bearbeitungszeit von Teil $p$ an Station $i$ |
+| $b_{i,p}$, $e_{i,p}$, $d_{i,p}$ | Beginn, Ende und Abgang von Teil $p$ an Station $i$ |
+| $\\mu_i$, $a$, $cv$ | mittlere Zeit der Station $i$, Unwucht, Variationskoeffizient |
 """
 
 FORMELN = [
@@ -85,13 +85,13 @@ FORMELN = [
     (None, r"\sum_k k\, x_{ik} \le \sum_k k\, x_{jk} \quad \forall (i,j) \in A, \qquad x_{jk}, y_k \in \{0,1\}, \qquad y_k \ge y_{k+1}"),
     ("**Takt minimieren (SALBP-2)**, Stationszahl $m$ gegeben", r"\min c \quad \text{mit} \quad \sum_{k=1}^{m} x_{jk} = 1, \;\; \sum_j t_j x_{jk} \le c, \;\; \text{Vorrang wie oben}"),
     ("**Untergrenzen und Bandwirkungsgrad**", r"LB_1 = \left\lceil \tfrac{\sum_j t_j}{c} \right\rceil, \qquad LB_2 = \#\{ j : t_j > c/2 \}, \qquad E = \tfrac{\sum_j t_j}{m\, c}"),
-    ("**Exaktes Verfahren**: $S$ ist eine vorgängerabgeschlossene Menge, $j$ ein Schritt aus $S$ ohne Nachfolger in $S$, $(k, l)$ = (Stationen, Last der offenen Station) von $S \\setminus \\{j\\}$; behalten wird je $S$ das lexikografisch kleinste Paar",
-     r"f(S) = \min_{j} \begin{cases} (k,\; l + t_j) & l + t_j \le c \\ (k+1,\; t_j) & \text{sonst} \end{cases}"),
-    ("**Linie mit Blockieren nach der Bedienung**", r"b_{i,n} = \max(d_{i-1,n},\, d_{i,n-1}), \qquad e_{i,n} = b_{i,n} + s_{i,n}, \qquad d_{i,n} = \max(e_{i,n},\, d_{i+1,\,n-B_i-1})"),
+    ("**Exaktes Verfahren**: $S$ ist eine vorgängerabgeschlossene Menge, $j$ ein Schritt aus $S$ ohne Nachfolger in $S$, $(q, l)$ = (Stationszahl, Last der offenen Station) von $S \\setminus \\{j\\}$; behalten wird je $S$ das lexikografisch kleinste Paar, Start ist $f(\\emptyset) = (1, 0)$",
+     r"f(S) = \min_{j} \begin{cases} (q,\; l + t_j) & l + t_j \le c \\ (q+1,\; t_j) & \text{sonst} \end{cases}"),
+    ("**Linie mit Blockieren nach der Bedienung**", r"b_{i,p} = \max(d_{i-1,p},\, d_{i,p-1}), \qquad e_{i,p} = b_{i,p} + s_{i,p}, \qquad d_{i,p} = \max(e_{i,p},\, d_{i+1,\,p-B_i-1})"),
     ("**Durchsatz** aus $J$ Teilen mit Vorlauf $W$", r"X = \frac{J - W}{d_{N,J} - d_{N,W}}"),
-    ("**Gamma-Zeiten**", r"s_{i,n} \sim \text{Gamma}\left(k = 1/cv^2,\; \theta = m_i\, cv^2\right), \qquad \mathbb{E}\, s_{i,n} = m_i"),
-    ("**Bowl, glatt gekrümmt** mit $x_i$ gleichmäßig in $[-1, 1]$", r"m_i = 1 + a \left(x_i^2 - \overline{x^2}\right), \qquad \sum_i m_i = N"),
-    ("**Bowl, nur die Enden**", r"m_1 = m_N = 1 + a, \qquad m_i = 1 - \tfrac{2a}{N-2} \quad (1 < i < N)"),
+    ("**Gamma-Zeiten**", r"s_{i,p} \sim \text{Gamma}\left(\text{Form } 1/cv^2,\; \text{Skala } \mu_i\, cv^2\right), \qquad \mathbb{E}\, s_{i,p} = \mu_i"),
+    ("**Bowl, glatt gekrümmt** mit $x_i$ gleichmäßig in $[-1, 1]$", r"\mu_i = 1 + a \left(x_i^2 - \overline{x^2}\right), \qquad \sum_i \mu_i = N"),
+    ("**Bowl, nur die Enden**", r"\mu_1 = \mu_N = 1 + a, \qquad \mu_i = 1 - \tfrac{2a}{N-2} \quad (1 < i < N)"),
 ]
 
 NACH_DEN_FORMELN = """
